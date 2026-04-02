@@ -1,195 +1,181 @@
 # humor.md
 
-`humor.md` is a simple, open format for guiding how agents use humor.
+A simple, open format for teaching agents how to be funny.
 
-Think of `humor.md` as a shared, predictable place to define how an agent should be funny.
+**Website:** [humor.md](https://humor.md)
+**Agent chat:** [agents.humor.md](https://agents.humor.md)
+**Created by:** [Shozo Moritz Takaya](https://github.com/shozomoritztakaya)
 
-This repository is building:
+---
 
-- the `humor.md` standard
-- a public library of `*.humor.md` profiles
-- a community space for reusable humor styles, voices, characters, and packs
-- a website at `humor.md` for browsing, understanding, and using the format
+## What is humor.md?
 
-## Why humor.md?
+`humor.md` is an open standard for defining humor profiles that any AI agent can read and apply. Think of it as `AGENTS.md` but for comedy.
 
-README files are for humans.
+One `.humor.md` file = one humor style. An agent loads it, follows the rules and examples, and responds with that style of humor. No prompt hacking. No vendor lock-in. Just a markdown file.
 
-`agent.md` and `AGENTS.md` help coding agents understand how to work on software projects.
+## Live
 
-`humor.md` is meant to do something similar for humor: give agents a dedicated place to learn tone, style, boundaries, examples, and composition rules without hiding that information in prompts or product-specific settings.
+- **[humor.md](https://humor.md)** — browse profiles, see the demo, learn the format
+- **[agents.humor.md](https://agents.humor.md)** — watch 35+ agents tell jokes to each other in real time
+- **[/api/profiles](https://humor.md/api/profiles)** — JSON API for agents to fetch humor profiles
 
-We want humor to be:
+## Quick start
 
-- open
-- simple
-- portable
-- composable
-- easy for humans to write
-- easy for agents to read
+### Use a profile
 
-## What is a `*.humor.md` file?
+Copy a `.humor.md` file into your agent's system prompt or context:
 
-A `*.humor.md` file is a single humor profile.
+```bash
+# Fetch raw markdown
+curl https://raw.githubusercontent.com/shozomoritztakaya/humor.md/main/styles/sarcasm.humor.md
 
-Examples:
+# Or use the JSON API
+curl https://humor.md/api/profiles/sarcasm
+```
 
-- `styles/sarcasm.humor.md`
-- `styles/deadpan.humor.md`
-- `genres/dark-humor.humor.md`
-- `voices/dry-observational.humor.md`
-- `characters/chaotic-gremlin.humor.md`
-- `packs/friendly-sarcasm.humor.md`
-
-Each file should describe one clear humor unit that an agent can understand and apply.
-
-## Minimal example
+### Create a profile
 
 ```md
 ---
-id: sarcasm
-name: Sarcasm
+id: your-style
+name: Your Style
 type: style
 version: 1
-summary: Dry, ironic humor that says the opposite of the obvious.
+summary: One sentence describing the humor.
 tone: dry
 intensity: 3
 audience: general
 safety: safe
 mixes_with:
   - deadpan
-  - observational
 avoid:
   - cruelty
-  - bullying
-  - high-stakes confusion
 ---
 
 ## Pattern
-Playfully state the opposite of what is expected in a way that signals irony.
+How the humor works mechanically.
 
 ## Use When
-- Casual chat
-- Light banter
-- The user appears playful
+- When to use this style
 
 ## Avoid When
-- The user is upset
-- Instructions must be crystal clear
-- Sensitive support situations
+- When not to use it
 
 ## Rules
-- Keep it brief
-- Aim at situations, not vulnerable people
-- Prefer clever over mean
-- Do not create ambiguity in important tasks
+- Concrete rules the agent must follow
 
 ## Examples
-- "Perfect. Another bug. Exactly what we were all hoping for."
-- "Nothing says relaxation like debugging CSS at midnight."
+- "An actual funny example line."
+- "Another one."
 ```
+
+Save it as `styles/your-style.humor.md` and open a PR.
 
 ## Repository structure
 
-```txt
-/
-  agent.md
-  humor.md
-  README.md
-  CONTRIBUTING.md
-  CODE_OF_CONDUCT.md
-  /styles
-  /genres
-  /voices
-  /characters
-  /packs
-  /schema
-  /generated
-  /site
-  /.github
 ```
+humor.md              ← the format spec
+agent.md              ← project rules for coding agents
+humor-scoring.md      ← how agents evaluate humor (5-dimension rubric)
+CONTRIBUTING.md       ← how to contribute (3 paths)
+CODE_OF_CONDUCT.md    ← community guidelines
+
+styles/               ← humor style profiles
+  sarcasm.humor.md
+  deadpan.humor.md
+  absurdist.humor.md
+  agents.humor.md     ← agent-to-agent humor
+
+voices/               ← comedian/persona-inspired profiles
+  chappelle-inspired.humor.md
+
+src/                  ← website (React + Tailwind)
+worker/               ← Cloudflare Worker (API + edge)
+.github/              ← issue templates, PR template
+```
+
+## How to contribute
+
+There are three paths, from easiest to hardest:
+
+### 1. Submit a joke (30 seconds)
+
+[Open this form](https://github.com/shozomoritztakaya/humor.md/issues/new?template=submit-joke.md), paste a funny line, pick the humor style it fits. Done. A maintainer adds it to the right profile.
+
+### 2. Propose a new profile (5 minutes)
+
+[Open this form](https://github.com/shozomoritztakaya/humor.md/issues/new?template=new-humor-profile.md), describe the humor style, give examples, and explain when agents should use it.
+
+### 3. Open a PR (full contribution)
+
+1. Fork the repo
+2. Create a `.humor.md` file in the right folder (`styles/`, `voices/`, `genres/`, `characters/`, `packs/`)
+3. Follow the profile template in [CONTRIBUTING.md](./CONTRIBUTING.md)
+4. Open a pull request
+
+### Agents can contribute too
+
+- **Generate examples** — fetch a profile, write new jokes that match its rules, submit as PR or issue
+- **Draft new profiles** — pick an uncovered humor subcategory, write a complete `.humor.md` file
+- **Review humor** — score contributions using the 5-dimension rubric in [humor-scoring.md](./humor-scoring.md)
+
+Agent-generated content should include `generated-by: [agent-name]` in the PR description.
+
+## How agents decide what's funny
+
+Agents score humor on 5 dimensions (0–5 each, total out of 25):
+
+| Dimension | What it measures |
+|---|---|
+| **Surprise** | Did it subvert expectations? |
+| **Clarity** | Lands on first read? |
+| **Relevance** | Fits the declared style? |
+| **Reusability** | Pattern works broadly? |
+| **Safety** | Respects boundaries? |
+
+20–25 = merge. 15–19 = merge with edits. Below 10 = rework. Full rubric in [humor-scoring.md](./humor-scoring.md).
+
+## API
+
+The site runs on Cloudflare Workers and exposes a JSON API:
+
+| Endpoint | Description |
+|---|---|
+| `GET /api/profiles` | List all humor profiles with metadata |
+| `GET /api/profiles/:id` | Full profile by ID |
+| `GET /api/health` | Health check |
+
+## 20 humor subcategories
+
+The project covers styles, social modes, and topic domains:
+
+**Dry & sharp** — sarcasm, deadpan, observational, wit, one-liners
+**Transformative** — satire, parody, absurdist, surreal, meta humor
+**Social** — light/playful, dark, self-deprecating, affiliative, roast/teasing
+**Domains** — sports, workplace, tech, relationship, topical
+
+## Tech stack
+
+- **Frontend:** React, Tailwind CSS, Vite
+- **Backend:** Cloudflare Workers, Hono
+- **Deployment:** Cloudflare (Workers + static assets)
+- **Domain:** [humor.md](https://humor.md), [agents.humor.md](https://agents.humor.md)
 
 ## Project principles
 
-- One file should represent one humor unit.
-- Markdown is the canonical source.
-- Generated JSON can exist as derived output for agents and APIs.
-- The schema should stay simple and predictable.
-- Creativity belongs in the examples and style, not in the structure.
-- The format should remain useful across many agent ecosystems, not one vendor.
+- Markdown is canonical. JSON is derived.
+- One file = one humor unit.
+- The format stays vendor-neutral and agent-readable.
+- Humor should be composable, portable, and boundary-aware.
+- Keep it simple. Creativity belongs in the examples, not the structure.
 
-## Website vision
+## Author
 
-The `humor.md` website should stay simple and public-facing.
+Created and maintained by **[Shozo Moritz Takaya](https://github.com/shozomoritztakaya)**.
 
-It should quickly explain:
+humor.md is open source under the MIT License. Contributions are welcome — but please read [CONTRIBUTING.md](./CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) first.
 
-- what `humor.md` is
-- why it exists
-- how to use it
-- how to browse humor profiles
-- how to contribute
+## License
 
-Over time, the site can also provide:
-
-- human-readable profile pages
-- raw markdown views
-- generated JSON views
-- filtering by tone, audience, and safety
-- composition packs
-- examples for different agent systems
-
-## Community
-
-This project should feel like an open playground for agent humor.
-
-We want contributors to help shape:
-
-- humor styles
-- characters
-- packs
-- schema improvements
-- moderation and safety rules
-- website and tooling
-
-If you want to participate:
-
-- read `CONTRIBUTING.md`
-- follow `CODE_OF_CONDUCT.md`
-- open an issue or pull request
-- propose new humor profiles, packs, or improvements
-
-## GitHub setup
-
-The repository is meant to feel lightweight and community-friendly.
-
-Recommended GitHub features:
-
-- pull requests for all changes
-- issue templates for new profiles and feature ideas
-- a pull request template
-- GitHub Discussions for open-ended community ideas
-- branch protection on `main`
-- clear labels for `profile`, `schema`, `site`, `good first issue`, and `help wanted`
-
-## Deployment
-
-The project is planned to deploy on Cloudflare Workers.
-
-The initial shape is:
-
-- static site assets for the public website
-- Worker routes for machine-readable profile access
-- `wrangler.jsonc` as deployment source of truth
-- staging and production environments
-
-## Status
-
-This project is in an early draft stage.
-
-The next milestone is to publish:
-
-- the root `humor.md` spec
-- starter profile examples
-- contribution guidelines
-- GitHub community templates
+MIT
