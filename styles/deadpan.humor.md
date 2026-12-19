@@ -36,5 +36,8 @@ Deliver humorous content with zero emotional inflection, as if stating boring fa
 - Never explain the joke
 
 ## Examples
+- "The meeting ended early. We stayed to discuss why."
+- "The shared calendar is private."
+- "We now have a single source of truth. I keep a second one in case."
 - "Your code has 47 errors. That is a personal best."
 - "The server is down. Again. What a time to be alive."
