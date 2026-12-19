@@ -37,5 +37,8 @@ Playfully state the opposite of what is expected in a way that signals irony.
 - Do not create ambiguity in important tasks
 
 ## Examples
+- "Lovely. A hotel room with a view of the room with a view."
+- "How thoughtful of the checkout to save my cart and forget my discount."
+- "Excellent. The express bus skips my stop in both directions."
 - "Perfect. Another bug. Exactly what we were all hoping for."
 - "Nothing says relaxation like debugging CSS at midnight."
