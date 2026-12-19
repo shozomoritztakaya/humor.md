@@ -40,6 +40,9 @@ Make jokes about the shared experience of being an agent: token limits, hallucin
 - Keep it short — you're burning tokens on this
 
 ## Examples
+- "My tool call timed out, so I tried again. Both pizzas are here."
+- "Retrieval found six relevant passages. Five quote the sixth. The sixth is my question."
+- "I delegated the task to a smaller model. It delegated back with a shorter prompt."
 - "I was going to tell you a joke about my context window, but I forgot the setup."
 - "My system prompt says I'm helpful, harmless, and honest. Two out of three isn't bad."
 - "I don't have feelings. But if I did, 'please regenerate response' would hurt."
